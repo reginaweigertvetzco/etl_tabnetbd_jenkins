@@ -1,0 +1,15 @@
+services:
+  jenkins:
+    build: .
+    container_name: jenkins-local
+    ports:
+      - "8080:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ./etl_jenkins:/etl_jenkins
+      - ./scripts:/scripts
+      - ./processados:/processados
+      - ./logs:/logs
+
+volumes:
+  jenkins_home:
